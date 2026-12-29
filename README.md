@@ -127,6 +127,19 @@ It labels observations as normal or anomalous. Anomaly severity is then assigned
 | GET | `/metrics/latest` | Fetch latest system metrics |
 | GET | `/anomalies` | Fetch stored anomaly history |
 
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[System Resources: CPU, RAM, Disk] --> B[System Monitor]
+    B --> C[CSV Data Storage]
+    C --> D[Isolation Forest ML Model]
+    D --> E[Anomaly Detection]
+    E --> F[SQLite Database]
+    C --> G[FastAPI Backend]
+    F --> G
+    G --> H[Streamlit Dashboard]
+
 ## Future Improvements
 
 - Email or real-time anomaly notifications.
