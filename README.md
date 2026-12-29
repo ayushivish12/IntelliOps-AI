@@ -127,6 +127,7 @@ It labels observations as normal or anomalous. Anomaly severity is then assigned
 | GET | `/metrics/latest` | Fetch latest system metrics |
 | GET | `/anomalies` | Fetch stored anomaly history |
 
+
 ## System Architecture
 
 ```mermaid
@@ -139,6 +140,7 @@ flowchart TD
     C --> G[FastAPI Backend]
     F --> G
     G --> H[Streamlit Dashboard]
+```
 
 ## Future Improvements
 
